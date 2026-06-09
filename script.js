@@ -1,8 +1,8 @@
 const sections = [
   {
     id: "memories",
-    title: "Cherished Memories",
-    subtitle: "our memory lane",
+    title: "Some of your pictures",
+    subtitle: "I saved",
     icon: "📸",
     path: "cherished-memories.html",
     borderColor: "border-pink-300",

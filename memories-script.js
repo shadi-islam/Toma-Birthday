@@ -1,65 +1,15 @@
-// 💡 CONFIGURATION: Place your 10 image details here safely!
+// 💡 CONFIGURATION: Place your 10 image filenames here!
 const memoriesData = [
-  {
-    title: "Beautiful Day Out",
-    caption: "our happy moment",
-    image: "memory1.jpg", 
-    description: "Remember when we took this picture? The lighting was perfect, the weather was amazing, and being there with you made it completely unforgettable."
-  },
-  {
-    title: "Café Coffee Dates",
-    caption: "sweet coffee hours",
-    image: "memory2.jpg", 
-    description: "Chattering about everything under the sun over sweet warm coffee cups. I could spend endless lifetimes listening to you laugh like that."
-  },
-  {
-    title: "Unexpected Adventure",
-    caption: "exploring together",
-    image: "memory3.jpg",
-    description: "We didn't plan for things to turn out exactly this way, but getting lost with you is still a million times better than arriving anywhere else alone."
-  },
-  {
-    title: "Quiet Moments",
-    caption: "peace and laughter",
-    image: "memory4.jpg",
-    description: "Sometimes my favorite pictures aren't the loudest ones, but the little simple instances where we're just resting, smiling, and feeling completely safe."
-  },
-  {
-    title: "Celebrating Milestones",
-    caption: "cheers to us",
-    image: "memory5.jpg",
-    description: "Proud of you then, proud of you now, and excited to stand by your side cheering for every incredible achievement waiting in your bright future!"
-  },
-  {
-    title: "Midnight Walks",
-    caption: "under the stars",
-    image: "memory6.jpg", 
-    description: "The world is so incredibly peaceful when everyone else is asleep, and it's just us sharing thoughts under the night sky."
-  },
-  {
-    title: "Rainy Day Comfort",
-    caption: "warm and cozy",
-    image: "memory7.jpg", 
-    description: "The rain outside didn't matter at all. As long as I am sitting near your presence, any gloomy storm instantly turns into sunshine."
-  },
-  {
-    title: "The Big Smile",
-    caption: "pure joy",
-    image: "memory8.jpg",
-    description: "This smile right here is the absolute engine to my day. Never forget how much happiness you radiating out brings into this universe."
-  },
-  {
-    title: "Silly Selfies",
-    caption: "making faces",
-    image: "memory9.jpg",
-    description: "No filters needed when we look this goofy! I hope we remain this wonderfully weird together even hundreds of centuries from now."
-  },
-  {
-    title: "Perfect View",
-    caption: "next to you",
-    image: "memory10.jpg",
-    description: "The horizon was stunning, sure, but honestly? I found myself looking at you way more than the scenery behind."
-  }
+  { image: "memory1.jpg" },
+  { image: "memory2.jpg" },
+  { image: "memory3.jpg" },
+  { image: "memory4.jpg" },
+  { image: "memory5.jpg" },
+  { image: "memory6.jpg" },
+  { image: "memory7.jpg" },
+  { image: "memory8.jpg" },
+  { image: "memory9.jpg" },
+  { image: "memory10.jpg" }
 ];
 
 let activeIndex = 0;
@@ -102,13 +52,12 @@ function buildCarouselDOM() {
     const angleRotation = (idx % 3 === 0) ? -3 : (idx % 2 === 0) ? 3 : -1.5;
     card.style.setProperty("--rot-deg", `${angleRotation}deg`);
 
-    // Injected grain layer dynamically directly over picture box element structures
+    // Removed the text caption completely from the dynamic cards
     card.innerHTML = `
       <div class="polaroid-img-box">
-        <img src="${item.image}" alt="${item.title}">
+        <img src="${item.image}" alt="Memory Image">
         <div class="grain-overlay"></div>
       </div>
-      <p class="polaroid-caption">${item.caption}</p>
     `;
 
     card.addEventListener("click", () => {
@@ -140,7 +89,6 @@ function updateCarouselView() {
   cards.forEach((card, idx) => {
     let offset = idx - activeIndex;
     
-    // Boundary calculations optimized to handle large 10 image arrays fluidly
     if (offset < -1 && activeIndex === maxIdx - 1 && idx === 0) offset = 1;
     if (offset > 1 && activeIndex === 0 && idx === maxIdx - 1) offset = -1;
 
@@ -185,10 +133,8 @@ function updateCarouselView() {
 function launchMemoryLightbox(dataItem) {
   const overlay = document.getElementById("lightbox-overlay");
   document.getElementById("lightbox-img").src = dataItem.image;
-  document.getElementById("lightbox-title").innerText = dataItem.title;
-  document.getElementById("lightbox-desc").innerText = dataItem.description;
   
-  // Clean text injectors handle image frame noise layers perfectly
+  // Cleaned text setting assignments out completely to avoid breaking since elements don't exist anymore
   if(!document.querySelector(".lightbox-img-frame .grain-overlay")) {
      const innerGrain = document.createElement("div");
      innerGrain.className = "grain-overlay";

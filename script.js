@@ -1,7 +1,7 @@
 const sections = [
   {
     id: "memories",
-    title: "Some of your pictures",
+    title: "Some of your pictures tho you didn't give me any of your today",
     subtitle: "I saved",
     icon: "📸",
     path: "cherished-memories.html",

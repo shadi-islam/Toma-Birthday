@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="particles-container" id="particles-container"></div>
+
+  <div class="flower-corner top-left">🌸</div>
+  <div class="flower-corner bottom-right">🌺</div>
+
+  <div class="workspace">
+    
+    <header class="header-container">
+      <h1 class="main-title">
+        ✨ Happy Birthday, <span class="typing-text" id="typing-text"></span> ✨
+      </h1>
+    </header>
+
+    <div class="carousel-wrapper">
+      <button class="nav-arrow desktop-arrow" id="prev-btn-desktop">‹</button>
+
+      <div class="carousel-viewport" id="carousel-viewport">
+      </div>
+
+      <button class="nav-arrow desktop-arrow" id="next-btn-desktop">›</button>
+    </div>
+
+  </div>
+
+  <footer class="control-deck">
+    <div class="pagination-dots" id="pagination-dots"></div>
+
+    <div class="mobile-controls">
+      <button class="control-btn" id="prev-btn-mobile">←</button>
+      <button class="control-btn" id="next-btn-mobile">→</button>
+    </div>
+  </footer>
+
+  <div class="proposal-overlay" id="proposal-overlay">
+    <div class="proposal-box">
+      <div class="proposal-emoji">🚀🌌</div>
+      <h2 class="proposal-question">Will you stay by my side and become mine even after five billion years, when the sun expands, swallows the solar system, and turns into a white dwarf?</h2>
+      
+      <p class="proposal-subtext">
+        (Even if your heart is deeply attached to someone else who belongs on an alternate, unreachable timeline... I'm willing to challenge cosmic physics for you!)
+      </p>
+
+      <div class="proposal-actions">
+        <button class="proposal-btn yes-btn" id="proposal-yes-btn">Yes, I will! 💖</button>
+        <button class="proposal-btn no-btn" id="proposal-no-btn">No 🏃‍♀️💨</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

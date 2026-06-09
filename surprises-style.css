@@ -1,0 +1,365 @@
+@import url('https://fonts.googleapis.com/css2?family=DynaPuff:wght@400;700;900&family=Sacramento&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #FFC5D3;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DynaPuff', cursive;
+  padding: 2rem 1rem;
+}
+
+/* Background Floating Elements */
+.particles-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -50px;
+  color: rgba(244, 114, 182, 0.4);
+  animation: drift 8s linear infinite;
+}
+
+@keyframes drift {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-110vh) translateX(50px) rotate(360deg); opacity: 0; }
+}
+
+/* Back Link styling */
+.back-home-btn {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #FBCFE8;
+  color: #DB2777;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  z-index: 50;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.back-home-btn:hover {
+  background: white;
+  transform: translateX(-3px);
+}
+
+.surprises-workspace {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.5rem;
+  z-index: 20;
+  text-align: center;
+}
+
+.surprises-title {
+  color: #BE185D;
+  font-size: 2.2rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+
+.surprises-subtitle {
+  color: #64748B;
+  font-size: 1rem;
+  font-family: sans-serif;
+  font-weight: 600;
+  background: white;
+  padding: 0.5rem 1.2rem;
+  border-radius: 2rem;
+  box-shadow: 0 4px 15px rgba(219, 39, 119, 0.08);
+  display: inline-block;
+}
+
+/* Gift Cards Grid Alignment Layout */
+.gifts-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5rem;
+  width: 100%;
+}
+
+.gift-box-wrapper {
+  width: 280px;
+  height: 320px;
+  position: relative;
+  perspective: 1000px;
+}
+
+/* CSS 3D Box Graphics styling layout */
+.gift-box {
+  width: 100%;
+  height: 100%;
+  background-color: #A855F7; /* Purple Surprise Theme Box */
+  border-radius: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 15px 35px rgba(168, 85, 247, 0.25);
+  position: absolute;
+  z-index: 2;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+}
+
+.gift-box:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(168, 85, 247, 0.35);
+}
+
+.gift-lid {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 45px;
+  background-color: #C084FC;
+  border-radius: 2rem 2rem 0.5rem 0.5rem;
+  border-bottom: 6px solid #9333EA;
+  z-index: 4;
+  transition: transform 0.5s ease;
+}
+
+.box-ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  background-color: #FDE68A; /* Gold Ribbon */
+  z-index: 3;
+}
+
+.mystery-mark {
+  font-size: 5rem;
+  color: white;
+  font-weight: 900;
+  z-index: 5;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  animation: bounce 2s infinite alternate;
+}
+
+@keyframes bounce {
+  0% { transform: translateY(-5px); }
+  100% { transform: translateY(5px); }
+}
+
+/* Revealed Content Styling */
+.revealed-card {
+  width: 100%;
+  height: 100%;
+  background: white;
+  border-radius: 2rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #E9D5FF;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+  position: absolute;
+  z-index: 1;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+}
+
+.gift-icon {
+  font-size: 3.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.revealed-card h3 {
+  color: #1E293B;
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.revealed-card p {
+  font-family: sans-serif;
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* Blown Open Active States configuration hooks */
+.gift-box-wrapper.opened .gift-box {
+  transform: translateY(-120%) scale(0.5);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gift-box-wrapper.opened .revealed-card {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Beautiful Romantic Proposal Modal styling structure */
+.proposal-card-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.proposal-card-overlay.reveal {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.proposal-card {
+  background: white;
+  max-width: 480px;
+  width: 100%;
+  border-radius: 2.5rem;
+  padding: 3rem 2rem;
+  box-shadow: 0 30px 60px rgba(219, 39, 119, 0.2);
+  border: 4px solid #FFE4E6;
+  text-align: center;
+  transform: translateY(60px) scale(0.9);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.proposal-card-overlay.reveal .proposal-card {
+  transform: translateY(0) scale(1);
+}
+
+.proposal-heart {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  animation: heartbeat 1.2s infinite ease-in-out;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.15); }
+  40% { transform: scale(1.05); }
+  60% { transform: scale(1.2); }
+}
+
+.proposal-title {
+  color: #1E293B;
+  font-size: 1.75rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+}
+
+.proposal-text {
+  font-family: sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #475569;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.proposal-question {
+  font-size: 1.25rem;
+  color: #BE185D;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  line-height: 1.4;
+}
+
+.proposal-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.choice-btn {
+  flex: 1;
+  height: 52px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  border-radius: 1.25rem;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+
+.yes-btn {
+  background-color: #DB2777;
+  color: white;
+  box-shadow: 0 8px 20px rgba(219, 39, 119, 0.25);
+}
+
+.yes-btn:hover {
+  transform: scale(1.05);
+  background-color: #BE185D;
+}
+
+/* Playful "No" button bypass loophole class mechanics */
+.no-btn {
+  background-color: #FFF1F2;
+  border: 2px solid #FFE4E6;
+  color: #E11D48;
+}
+
+.no-btn:hover {
+  transform: scale(1.05);
+  background-color: #DB2777;
+  color: white;
+}
+
+.choice-btn:active {
+  transform: scale(0.95);
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 1.25rem;
+  z-index: 110;
+  pointer-events: none;
+  animation: fly-out 1.2s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes fly-out {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 1; }
+  100% { transform: translate(var(--dir-x), var(--dir-y)) rotate(var(--rot)); opacity: 0; }
+}
+
+@media (min-width: 640px) {
+  .surprises-title { font-size: 2.8rem; }
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cherished Memories 📸</title>
+  <link rel="stylesheet" href="memories-style.css">
+</head>
+<body>
+
+  <div class="particles-container" id="particles-container"></div>
+
+  <a href="index.html" class="back-home-btn">← Back</a>
+
+  <div class="memories-workspace">
+    
+    <header class="memories-header">
+      <h1 class="memories-title">📸 Our Memory Lane 📸</h1>
+      <p class="memories-subtitle">Swipe or use arrows to browse, tap any polaroid to see our story!</p>
+    </header>
+
+    <div class="memories-carousel-container">
+      <button class="nav-arrow left-arrow" id="slide-left-btn">‹</button>
+      
+      <div class="memories-track-viewport" id="memories-viewport">
+        </div>
+
+      <button class="nav-arrow right-arrow" id="slide-right-btn">›</button>
+    </div>
+
+    <div class="carousel-indicators" id="carousel-indicators"></div>
+
+    <div class="lightbox-overlay" id="lightbox-overlay">
+      <div class="lightbox-modal">
+        <button class="close-lightbox-btn" id="close-lightbox-btn">×</button>
+        <div class="lightbox-layout">
+          <div class="lightbox-img-frame">
+            <img src="" alt="Zoomed view" id="lightbox-img">
+          </div>
+          <div class="lightbox-info">
+            <h2 id="lightbox-title">Memory Title</h2>
+            <p id="lightbox-desc">Detailed sweet description memory note snippet text goes here dynamically...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="memories-script.js"></script>
+</body>
+</html>

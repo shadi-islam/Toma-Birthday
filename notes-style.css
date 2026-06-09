@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=DynaPuff:wght@400;700;900&family=Sacramento&family=Reenie+Beanie&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #FFC5D3;
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  font-family: 'DynaPuff', cursive;
+  padding: 5rem 1rem 3rem 1rem;
+}
+
+/* Background Dynamic Floating Engine */
+.particles-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -50px;
+  color: rgba(244, 114, 182, 0.35);
+  animation: drift 9s linear infinite;
+}
+
+@keyframes drift {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-110vh) translateX(60px) rotate(360deg); opacity: 0; }
+}
+
+/* Home Link Action Component */
+.back-home-btn {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #FBCFE8;
+  color: #DB2777;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  z-index: 50;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.back-home-btn:hover {
+  background: white;
+  transform: translateX(-3px);
+}
+
+.notes-workspace {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.5rem;
+  z-index: 20;
+  text-align: center;
+}
+
+.notes-title {
+  color: #BE185D;
+  font-size: 2.2rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+
+.notes-subtitle {
+  color: #64748B;
+  font-size: 1rem;
+  font-family: sans-serif;
+  font-weight: 600;
+  background: white;
+  padding: 0.5rem 1.2rem;
+  border-radius: 2rem;
+  box-shadow: 0 4px 15px rgba(219, 39, 119, 0.08);
+  display: inline-block;
+}
+
+/* Structural Layout for Old Notes Grid */
+.letters-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 100%;
+  max-width: 650px;
+  align-items: center;
+}
+
+/* Core Aesthetic: Old Weathered Paper Framework styling */
+.old-paper-note {
+  background-color: #F4EAD4; /* Antique Parchment Tone Base */
+  background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0.04) 100%);
+  width: 100%;
+  min-height: 320px;
+  border-radius: 4px;
+  padding: 2.2rem 2rem 1.5rem 2.5rem;
+  box-shadow: 
+    2px 10px 30px rgba(67, 43, 22, 0.15),
+    inset 0 0 40px rgba(139, 92, 26, 0.12),
+    0px 2px 4px rgba(0,0,0,0.05);
+  border: 1px solid #E2D4B7;
+  position: relative;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Old Paper Text Linings Overlay mapping */
+.paged-lines {
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(rgba(197, 172, 134, 0.25) 1px, transparent 1px);
+  background-size: 100% 2.2rem;
+  line-height: 2.2rem;
+  text-align: left;
+}
+
+/* Custom Authentic Handscript Typings config */
+.handwritten-date {
+  font-family: sans-serif;
+  font-size: 0.85rem;
+  color: #8C7355;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.8rem;
+}
+
+.note-paragraph {
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 1.9rem;
+  color: #2C251E; /* Dark sepia ink ink-fluid look */
+  font-weight: 600;
+  word-spacing: 2px;
+  margin-bottom: 1.5rem;
+}
+
+.signature-tag {
+  font-family: 'Sacramento', cursive;
+  font-size: 2.6rem;
+  color: #8C2D4E;
+  font-weight: bold;
+  text-align: right;
+  margin-top: 1rem;
+  line-height: 1;
+}
+
+/* Playful messy journal scrap rotation configurations */
+.note-left {
+  transform: rotate(-1.5deg);
+}
+.note-right {
+  transform: rotate(1.8deg);
+  background-color: #EFE3C3; /* Slightly darker shift shade for realism variation */
+}
+
+.old-paper-note:hover {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow: 
+    2px 15px 40px rgba(67, 43, 22, 0.22),
+    inset 0 0 30px rgba(139, 92, 26, 0.08);
+}
+
+/* Top Red Margin line simulation rule */
+.old-paper-note::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.8rem;
+  width: 1px;
+  background-color: rgba(239, 68, 68, 0.25); /* Faint red notebook binding line margin */
+}
+
+@media (min-width: 480px) {
+  .notes-title { font-size: 2.6rem; }
+  .old-paper-note { padding: 2.5rem 3rem 2rem 3.5rem; }
+  .note-paragraph { font-size: 2.1rem; }
+}

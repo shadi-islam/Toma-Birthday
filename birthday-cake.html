@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make a Wish! 🎂</title>
+  <link rel="stylesheet" href="cake-style.css">
+</head>
+<body>
+
+  <div class="particles-container" id="particles-container"></div>
+
+  <a href="index.html" class="back-home-btn">← Back</a>
+
+  <div class="cake-workspace">
+    
+    <header class="cake-header">
+      <h1 class="cake-title">🎂 Blow the Candles! 🎂</h1>
+      <p class="cake-subtitle" id="instruction-text">Tap or click each flame to blow it out and unlock your wish!</p>
+    </header>
+
+    <div class="cake-stage">
+      <div class="cake-plate"></div>
+      
+      <div class="cake">
+        <div class="candles-deck">
+          <div class="candle-wrapper" data-candle="1">
+            <div class="flame-glow"></div>
+            <div class="flame"></div>
+            <div class="wick"></div>
+            <div class="candle-body mint-stripe"></div>
+          </div>
+          
+          <div class="candle-wrapper" data-candle="2">
+            <div class="flame-glow"></div>
+            <div class="flame"></div>
+            <div class="wick"></div>
+            <div class="candle-body pink-stripe"></div>
+          </div>
+          
+          <div class="candle-wrapper" data-candle="3">
+            <div class="flame-glow"></div>
+            <div class="flame"></div>
+            <div class="wick"></div>
+            <div class="candle-body purple-stripe"></div>
+          </div>
+        </div>
+
+        <div class="cake-layer layer-top">
+          <div class="frosting-drips">
+            <div class="drip"></div><div class="drip"></div><div class="drip"></div><div class="drip"></div><div class="drip"></div>
+          </div>
+        </div>
+        <div class="cake-layer layer-middle"></div>
+        <div class="cake-layer layer-bottom"></div>
+      </div>
+    </div>
+
+    <div class="wish-card-overlay" id="wish-overlay">
+      <div class="wish-card">
+        <span class="card-icon">🌸</span>
+        <h2 class="wish-card-title">May All Your Wishes Come True!</h2>
+        <p class="wish-card-text">
+          On this beautiful day, I wish you endless laughter, boundless joy, and the strength to chase every single dream hiding in your heart. You deserve the absolute brightest world has to offer.
+        </p>
+        <p class="wish-signature">With love & admiration Always 💖</p>
+        <button class="close-overlay-btn" id="close-overlay-btn">Keep Smiling 😊</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="cake-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprises! 🎁</title>
+  <link rel="stylesheet" href="surprises-style.css">
+</head>
+<body>
+
+  <div class="particles-container" id="particles-container"></div>
+
+  <a href="index.html" class="back-home-btn">← Back</a>
+
+  <div class="surprises-workspace">
+    
+    <header class="surprises-header">
+      <h1 class="surprises-title">🎁 Unlocked Surprises 🎁</h1>
+      <p class="surprises-subtitle" id="instruction-text">You've already received these, but click each box to remember the magic!</p>
+    </header>
+
+    <div class="gifts-grid">
+      
+      <div class="gift-box-wrapper" id="gift-1">
+        <div class="gift-box">
+          <div class="gift-lid"></div>
+          <div class="gift-container-box">
+            <span class="box-ribbon"></span>
+          </div>
+          <div class="mystery-mark">?</div>
+        </div>
+        
+        <div class="revealed-card">
+          <div class="gift-icon">🧣</div>
+          <h3>Mikasa's Scarf</h3>
+          <p>Wrapped up warm, just like the comfort and safety I always want to give you. A reminder that I will wrap this scarf around you, now and forever.</p>
+        </div>
+      </div>
+
+      <div class="gift-box-wrapper" id="gift-2">
+        <div class="gift-box">
+          <div class="gift-lid"></div>
+          <div class="gift-container-box">
+            <span class="box-ribbon"></span>
+          </div>
+          <div class="mystery-mark">?</div>
+        </div>
+        
+        <div class="revealed-card">
+          <div class="gift-icon">🐉</div>
+          <h3>The Mini Dragon</h3>
+          <p>A fierce little guardian for a completely wonderful person. May it look after your dreams and bring a little bit of myth and magic to your days.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="proposal-card-overlay" id="proposal-overlay">
+      <div class="proposal-card">
+        <span class="proposal-heart">💖</span>
+        <h2 class="proposal-title">The Best is Yet to Come...</h2>
+        <p class="proposal-text">
+          Gifts are just small tokens, but my truest wish this year isn't something I can wrap in a box. It's simply to keep walking down this path alongside you. 
+        </p>
+        <p class="proposal-question">Will you stay with me, through every memory and every wild adventure ahead? 🌸</p>
+        
+        <div class="proposal-actions">
+          <button class="choice-btn yes-btn" id="yes-btn">Yes, Always! 🥰</button>
+          <button class="choice-btn no-btn" id="no-btn">Yes! 🙈</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="surprises-script.js"></script>
+</body>
+</html>

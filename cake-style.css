@@ -1,0 +1,378 @@
+@import url('https://fonts.googleapis.com/css2?family=DynaPuff:wght@400;700;900&family=Sacramento&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #FFC5D3;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DynaPuff', cursive;
+  padding: 2rem 1rem;
+}
+
+/* Background Drifting Trackers */
+.particles-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -50px;
+  color: rgba(244, 114, 182, 0.4);
+  animation: drift 8s linear infinite;
+}
+
+@keyframes drift {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-110vh) translateX(50px) rotate(360deg); opacity: 0; }
+}
+
+/* Navigation Link */
+.back-home-btn {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #FBCFE8;
+  color: #DB2777;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  z-index: 50;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.back-home-btn:hover {
+  background: white;
+  transform: translateX(-3px);
+}
+
+.cake-workspace {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  z-index: 20;
+  text-align: center;
+}
+
+.cake-title {
+  color: #BE185D;
+  font-size: 2.2rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+
+.cake-subtitle {
+  color: #64748B;
+  font-size: 1rem;
+  font-family: sans-serif;
+  font-weight: 600;
+  background: white;
+  padding: 0.5rem 1.2rem;
+  border-radius: 2rem;
+  box-shadow: 0 4px 15px rgba(219, 39, 119, 0.08);
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+/* Visual Cake Stage & Isometric Elements */
+.cake-stage {
+  position: relative;
+  width: 280px;
+  height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.cake-plate {
+  position: absolute;
+  bottom: -10px;
+  width: 320px;
+  height: 20px;
+  background: #E2E8F0;
+  border-radius: 50%;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08), inset 0 -4px 0 #CBD5E1;
+  z-index: 1;
+}
+
+.cake {
+  width: 100%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* 3D Layer Stack Styles */
+.cake-layer {
+  width: 100%;
+  position: relative;
+  border-radius: 1.5rem 1.5rem 0.5rem 0.5rem;
+  box-shadow: inset 0 6px 0 rgba(255,255,255,0.25), 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.layer-top {
+  height: 50px;
+  width: 75%;
+  background-color: #FEF3C7; /* Vanilla Layer */
+  border-bottom: 8px solid #F59E0B;
+  z-index: 15;
+}
+
+.layer-middle {
+  height: 55px;
+  width: 90%;
+  background-color: #FCE7F3; /* Strawberry Pink Cream */
+  border-bottom: 8px solid #F472B6;
+  z-index: 10;
+  margin-top: -6px;
+}
+
+.layer-bottom {
+  height: 60px;
+  width: 100%;
+  background-color: #E9D5FF; /* Soft Velvet Purple */
+  border-bottom: 8px solid #A855F7;
+  z-index: 5;
+  margin-top: -6px;
+}
+
+/* Dynamic Cream Drip effects */
+.frosting-drips {
+  position: absolute;
+  bottom: -12px;
+  left: 5%;
+  width: 90%;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.drip {
+  width: 12px;
+  height: 16px;
+  background-color: #FEF3C7;
+  border-radius: 0 0 99px 99px;
+  box-shadow: 0 2px 2px rgba(0,0,0,0.05);
+}
+
+/* Interactive Advanced Candle Subsystem */
+.candles-deck {
+  position: absolute;
+  top: -45px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1.8rem;
+  width: 100%;
+  z-index: 40;
+}
+
+.candle-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.candle-body {
+  width: 12px;
+  height: 45px;
+  border-radius: 4px 4px 0 0;
+  box-shadow: inset -3px 0 0 rgba(0,0,0,0.1);
+}
+
+.mint-stripe { background: linear-gradient(135deg, #A7F3D0 50%, #34D399 50%); background-size: 10px 10px; }
+.pink-stripe { background: linear-gradient(135deg, #FCE7F3 50%, #F472B6 50%); background-size: 10px 10px; }
+.purple-stripe { background: linear-gradient(135deg, #E9D5FF 50%, #C084FC 50%); background-size: 10px 10px; }
+
+.wick {
+  width: 2px;
+  height: 6px;
+  background-color: #475569;
+}
+
+/* Advanced Animated Candle Flame Layers */
+.flame {
+  width: 14px;
+  height: 24px;
+  background: linear-gradient(to bottom, #FFED4A, #FF7600, #E11D48);
+  border-radius: 50% 50% 20% 20%;
+  position: absolute;
+  top: -22px;
+  animation: flicker 0.5s infinite alternate ease-in-out;
+  transform-origin: bottom center;
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.flame-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle, rgba(253,224,71,0.5) 0%, rgba(253,224,71,0) 70%);
+  top: -26px;
+  pointer-events: none;
+  animation: pulse-glow 1s infinite alternate;
+  transition: opacity 0.3s ease;
+}
+
+@keyframes flicker {
+  0% { transform: scaleX(1) scaleY(1) rotate(-2deg); }
+  100% { transform: scaleX(1.15) scaleY(1.2) rotate(3deg); }
+}
+
+@keyframes pulse-glow {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Extinguished Candle Structural Classes */
+.candle-wrapper.blown-out .flame {
+  transform: scale(0) translateY(10px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.candle-wrapper.blown-out .flame-glow {
+  opacity: 0;
+}
+
+/* Wish Message Interface Overlay Node styling */
+.wish-card-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.3);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.wish-card-overlay.reveal {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wish-card {
+  background: white;
+  max-width: 440px;
+  width: 100%;
+  border-radius: 2.5rem;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 25px 50px rgba(219, 39, 119, 0.15);
+  border: 4px solid #FFE4E6;
+  transform: translateY(40px) scale(0.9);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wish-card-overlay.reveal .wish-card {
+  transform: translateY(0) scale(1);
+}
+
+.card-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  animation: float 4s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.wish-card-title {
+  color: #1E293B;
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.wish-card-text {
+  font-family: sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #475569;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+.wish-signature {
+  font-family: 'Sacramento', cursive;
+  font-size: 2.5rem;
+  color: #DB2777;
+  font-weight: bold;
+  margin-bottom: 2rem;
+}
+
+.close-overlay-btn {
+  width: 100%;
+  height: 50px;
+  background-color: #FFF1F2;
+  border: 2px solid #FFE4E6;
+  color: #E11D48;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.close-overlay-btn:hover {
+  background-color: #E11D48;
+  color: white;
+}
+
+/* Smoke Ring / Burst Sparkle Engine Elements */
+.sparkle {
+  position: absolute;
+  font-size: 1.25rem;
+  z-index: 110;
+  pointer-events: none;
+  animation: fly-out 1.2s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes fly-out {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 1; }
+  100% { transform: translate(var(--dir-x), var(--dir-y)) rotate(var(--rot)); opacity: 0; }
+}
+
+@media (min-width: 480px) {
+  .cake-title { font-size: 2.6rem; }
+  .cake-stage { width: 300px; transform: scale(1.1); }
+}
